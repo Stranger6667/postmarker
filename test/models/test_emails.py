@@ -659,6 +659,15 @@ async def test_email_from_mime_set_content(client):
     assert Email.from_mime(message, client.emails).TextBody == "Text"
 
 
+@pytest.mark.parametrize(
+    ("charset", "declared"), (("iso-8859-1", "iso-8859-1"), ("utf-8", "unknown-8bit")), ids=("latin-1", "unknown")
+)
+def test_email_from_mime_body_charset(client, charset, declared):
+    message = MIMEText("\xe9t\xe9", "plain", charset)
+    message.set_param("charset", declared)
+    assert Email.from_mime(message, client.emails).TextBody == "\xe9t\xe9"
+
+
 async def test_batch_rejects_other_flavor(client, flavor):
     other = (twin(Email, "async") if flavor == "sync" else Email)(
         From="sender@example.com", To="receiver@example.com", TextBody="text"
