@@ -108,7 +108,10 @@ def prepare_attachments(attachment: AttachmentData) -> dict[str, Any]:
 
 def get_body(part: Message) -> str:
     payload = cast(bytes, part.get_payload(decode=True))
-    body = payload.decode("utf8")
+    try:
+        body = payload.decode(part.get_content_charset() or "utf8")
+    except LookupError:
+        body = payload.decode("utf8")
     # `set_content` (the modern email API, used by Django 6+) always appends a newline
     if isinstance(part, MIMEPart):
         body = body.removesuffix("\n")

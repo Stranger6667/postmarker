@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- `UnicodeDecodeError` when sending a MIME message whose text or HTML body uses a charset other than UTF-8.
 - `UnicodeDecodeError` or a wrong `TextBody` and duplicated attachments when sending a MIME message with an attached multipart email.
 
 ## [4.0.1](https://github.com/Stranger6667/postmarker/compare/v4.0...v4.0.1) - 2026-11-22
