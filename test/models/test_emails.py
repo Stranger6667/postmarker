@@ -632,6 +632,19 @@ async def test_email_attach_forwarded_message(email, api_request, inner):
     ]
 
 
+def test_email_from_mime_forwarded_multipart_message(client):
+    inner = MIMEMultipart()
+    inner.attach(MIMEText("\xe9t\xe9", "plain", "iso-8859-1"))
+    inner.attach(MIMEImage(b"GIF89a", "gif"))
+    outer = MIMEMultipart()
+    outer.attach(MIMEText("<p>See attached</p>", "html"))
+    outer.attach(MIMEMessage(inner))
+    email = Email.from_mime(outer, client.emails)
+    assert email.TextBody is None
+    assert email.HtmlBody == "<p>See attached</p>"
+    assert [attachment["ContentType"] for attachment in email.as_dict()["Attachments"]] == ["message/rfc822"]
+
+
 async def test_email_from_mime_encoded_headers(client):
     message = MIMEText("Text")
     # An encoded word followed by plain text decodes into parts with and without a charset

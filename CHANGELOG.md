@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/Stranger6667/postmarker/compare/v4.0.1...HEAD)
 
+### Fixed
+
+- `UnicodeDecodeError` or a wrong `TextBody` and duplicated attachments when sending a MIME message with an attached multipart email.
+
 ## [4.0.1](https://github.com/Stranger6667/postmarker/compare/v4.0...v4.0.1) - 2026-11-22
 
 ### Fixed
