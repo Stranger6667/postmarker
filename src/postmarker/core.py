@@ -54,7 +54,7 @@ def make_css_inliner(inline_css: bool | CSSInliner) -> CSSInliner | None:
             "`inline_css` requires the `css-inline` package: pip install 'postmarker[css-inline]'"
         ) from exc
     # Email HTML may carry user content; never fetch `<link>` URLs from it
-    return css_inline.CSSInliner(load_remote_stylesheets=False)
+    return css_inline.CSSInliner(link_tags="remove", keep_uninlined_css="none")
 
 
 class BaseClient:

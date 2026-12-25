@@ -556,7 +556,9 @@ async def test_email_template_batch_len(email_template_batch):
     assert len(email_template_batch) == 1
 
 
-STYLED_HTML = "<html><head><style>h1{color:red}</style></head><body><h1>Hi</h1></body></html>"
+STYLED_HTML = (
+    "<html><head><style>h1{color:red}@media print{h1{color:blue}}</style></head><body><h1>Hi</h1></body></html>"
+)
 INLINED_HTML = '<html><head></head><body><h1 style="color: red;">Hi</h1></body></html>'
 STYLED_EMAIL = {"From": "sender@example.com", "To": "receiver@example.com", "HtmlBody": STYLED_HTML}
 
@@ -592,12 +594,12 @@ async def test_inline_css_from_config(api_request, flavor):
 
 
 async def test_inline_css_custom_inliner(api_request, flavor):
-    inliner = css_inline.CSSInliner(keep_style_tags=True)
+    inliner = css_inline.CSSInliner(keep_uninlined_css="all")
     client = twin(PostmarkClient, flavor)(server_token="SERVER_TOKEN", inline_css=inliner)
     await aw(client.emails.send(**STYLED_EMAIL))
-    assert (
-        sent_html_body(api_request)
-        == '<html><head><style>h1{color:red}</style></head><body><h1 style="color: red;">Hi</h1></body></html>'
+    assert sent_html_body(api_request) == (
+        "<html><head><style>@media print{h1{color:blue}}</style></head>"
+        '<body><h1 style="color: red;">Hi</h1></body></html>'
     )
 
 
