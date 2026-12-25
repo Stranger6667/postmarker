@@ -2,6 +2,14 @@
 
 ## [Unreleased](https://github.com/Stranger6667/postmarker/compare/v4.0.2...HEAD)
 
+### Changed
+
+- Minimum `css-inline` version for the `css-inline` extra to 1.0.
+
+### Fixed
+
+- `TypeError` when using `inline_css=True` or the `INLINE_CSS` Django setting with `css-inline` 1.0.
+
 ## [4.0.2](https://github.com/Stranger6667/postmarker/compare/v4.0.1...v4.0.2) - 2026-12-01
 
 ### Fixed

@@ -173,11 +173,11 @@ Stylesheets from `<link>` tags are not loaded. To change it or other options, pa
 >>> import css_inline
 >>> postmark = PostmarkClient(
     server_token='API_TOKEN',
-    inline_css=css_inline.CSSInliner(keep_style_tags=True),
+    inline_css=css_inline.CSSInliner(link_tags="remove", keep_uninlined_css="all"),
 )
 ```
 
-With `load_remote_stylesheets=True`, your server fetches every `<link>` URL in the email HTML, so enable it only for HTML you control.
+`keep_uninlined_css="all"` keeps rules that cannot be inlined, such as `@media` and `:hover`, in `<style>` tags. With `link_tags="inline"`, your server loads every stylesheet `<link>` in the email HTML, including local files, so enable it only for HTML you control.
 
 ## Advanced
 

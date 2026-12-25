@@ -39,7 +39,7 @@ dependencies = ["requests>=2.20.0"]
 
 [project.optional-dependencies]
 async = ["httpx2>=2.16"]
-css-inline = ["css-inline>=0.24"]
+css-inline = ["css-inline>=1.0"]
 tests = ["postmarker[async,css-inline]", "coverage[toml]>=7.2", "pytest>=8", "pytest-django", "pytest-recording>=0.14", "tornado"]
 docs = ["mkdocstrings[python]", "pymdown-extensions", "ruff", "zensical>=0.1.1,<0.2"]
 
