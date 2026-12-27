@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/Stranger6667/postmarker/compare/v4.0.3...HEAD)
 
+### Changed
+
+- Minimum `css-inline` version for the `css-inline` extra to 1.0.3.
+
 ## [4.0.3](https://github.com/Stranger6667/postmarker/compare/v4.0.2...v4.0.3) - 2026-12-25
 
 ### Changed
