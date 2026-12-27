@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased](https://github.com/Stranger6667/postmarker/compare/v4.0.3...HEAD)
+## [Unreleased](https://github.com/Stranger6667/postmarker/compare/v4.0.4...HEAD)
+
+## [4.0.4](https://github.com/Stranger6667/postmarker/compare/v4.0.3...v4.0.4) - 2026-12-27
 
 ### Changed
 
